@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Organization not onboarded";
+}
+
+<div class="text-center">
+    <h1 class="display-5">This organization isn't onboarded yet</h1>
+    <p class="lead">
+        You signed in successfully, but your organization hasn't been added to TaskFlow.
+        Ask an administrator to onboard your organization, then try again.
+    </p>
+    @if (ViewData["TenantId"] is string tid && !string.IsNullOrEmpty(tid))
+    {
+        <p>
+            Your organization's tenant ID is:<br />
+            <code>@tid</code>
+        </p>
+    }
+    <p>
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
+    </p>
+</div>

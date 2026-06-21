@@ -25,6 +25,16 @@ public class HomeController : Controller
         return View();
     }
 
+    // Shown when a user authenticates successfully with Entra but their tenant (tid)
+    // is not in the AllowedTenants list. Anonymous so the rejected user can see it.
+    // The tenant id is echoed back so an admin can copy it into config.
+    [AllowAnonymous]
+    public IActionResult NotOnboarded(string? tenant)
+    {
+        ViewData["TenantId"] = tenant;
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
