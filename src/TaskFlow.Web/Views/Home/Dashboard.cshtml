@@ -1,0 +1,34 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+<p class="text-muted">This page has <code>[Authorize]</code>, so you only see it after signing in.</p>
+
+<h4>Key identity claims</h4>
+<table class="table table-sm">
+    <tbody>
+        <tr><th>Name</th><td>@(User.FindFirst("name")?.Value)</td></tr>
+        <tr>
+            <th>Tenant (tid)</th>
+            <td>@(User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value ?? User.FindFirst("tid")?.Value)</td>
+        </tr>
+        <tr>
+            <th>User object id (oid)</th>
+            <td>@(User.FindFirst("http://schemas.microsoft.com/identity/claims/objectidentifier")?.Value ?? User.FindFirst("oid")?.Value)</td>
+        </tr>
+        <tr><th>Preferred username</th><td>@(User.FindFirst("preferred_username")?.Value)</td></tr>
+    </tbody>
+</table>
+
+<h4>All claims (what Entra actually sent)</h4>
+<table class="table table-striped table-sm">
+    <thead><tr><th>Type</th><th>Value</th></tr></thead>
+    <tbody>
+        @foreach (var claim in User.Claims)
+        {
+            <tr><td><code>@claim.Type</code></td><td>@claim.Value</td></tr>
+        }
+    </tbody>
+</table>

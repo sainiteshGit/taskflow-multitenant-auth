@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Rider
+.idea/
+
+## macOS
+.DS_Store
+
+## Secrets (never commit)
+appsettings.*.local.json
+appsettings.Development.json
+*.pfx

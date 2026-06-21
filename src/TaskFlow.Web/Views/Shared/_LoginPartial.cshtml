@@ -1,0 +1,28 @@
+@using System.Security.Claims
+
+@*
+    Sign-in / sign-out control.
+    - When signed in: shows the user's name + which tenant (tid) they came from, plus Sign out.
+    - When signed out: shows a Sign in link.
+    The endpoints (/MicrosoftIdentity/Account/SignIn|SignOut) come from Microsoft.Identity.Web.UI.
+*@
+<ul class="navbar-nav">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var name = User.FindFirst("name")?.Value ?? User.Identity!.Name;
+    var tid = User.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value
+              ?? User.FindFirst("tid")?.Value;
+    <li class="nav-item">
+        <span class="nav-link text-dark">Hello @name <small class="text-muted">(tid: @tid)</small></span>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignOut">Sign out</a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="MicrosoftIdentity" asp-controller="Account" asp-action="SignIn">Sign in</a>
+    </li>
+}
+</ul>
