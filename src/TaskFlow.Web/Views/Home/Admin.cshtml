@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<h1>Admin</h1>
+<p class="text-muted">
+    This page is gated by <code>[RequiredScope("tasks.admin")]</code>. You only got here
+    because your access token's <code>scp</code> claim contains <code>tasks.admin</code>.
+</p>
+
+<div class="alert alert-warning">
+    Imagine destructive admin actions live here (delete tenants, rotate keys, etc.).
+</div>
+
+<p><a asp-action="Dashboard">← Back to dashboard</a></p>

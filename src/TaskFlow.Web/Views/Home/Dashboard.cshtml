@@ -6,6 +6,35 @@
 <h1>Dashboard</h1>
 <p class="text-muted">This page has <code>[Authorize]</code>, so you only see it after signing in.</p>
 
+@{
+    var grantedScopes = User.FindAll("granted_scp").Select(c => c.Value).ToArray();
+    var hasAdmin = grantedScopes.Contains("tasks.admin");
+}
+
+<h4>Granted scopes on your access token</h4>
+<ul>
+    @foreach (var s in grantedScopes)
+    {
+        <li><code>@s</code></li>
+    }
+    @if (grantedScopes.Length == 0)
+    {
+        <li class="text-muted">(none)</li>
+    }
+</ul>
+<p>
+    @if (hasAdmin)
+    {
+        <a class="btn btn-warning" asp-action="Admin">Go to Admin page</a>
+        <span class="text-muted ms-2">You have <code>tasks.admin</code>.</span>
+    }
+    else
+    {
+        <a class="btn btn-outline-secondary disabled" aria-disabled="true">Admin page (requires <code>tasks.admin</code>)</a>
+        <span class="text-muted ms-2">You don't have the admin scope — clicking it would 403.</span>
+    }
+</p>
+
 <h4>Key identity claims</h4>
 <table class="table table-sm">
     <tbody>
